@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bella Napoli — Pizzaria Artesanal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #2b1d14;
+      background: #fffaf3;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+    h1, h2, h3, h4 { font-family: 'Playfair Display', serif; font-weight: 700; letter-spacing: -0.5px; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ::selection { background: #c8261b; color: #fff; }
+
+    /* ============ NAVBAR ============ */
+    .navbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 18px 6%;
+      background: rgba(20, 12, 8, 0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      transition: all 0.3s ease;
+    }
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 900;
+      color: #fff;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .logo span { color: #e8b34b; font-style: italic; }
+    .logo-icon {
+      width: 38px; height: 38px;
+      background: linear-gradient(135deg, #e8b34b, #c8261b);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 20px;
+    }
+    .nav-links { display: flex; gap: 38px; list-style: none; }
+    .nav-links a {
+      color: #f6efe2; font-weight: 500; font-size: 15px;
+      position: relative; padding: 4px 0;
+      transition: color 0.25s;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; left: 0; bottom: -4px;
+      width: 0; height: 2px; background: #e8b34b;
+      transition: width 0.3s ease;
+    }
+    .nav-links a:hover { color: #e8b34b; }
+    .nav-links a:hover::after { width: 100%; }
+    .nav-cta {
+      background: #c8261b; color: #fff;
+      padding: 11px 26px; border-radius: 50px;
+      font-weight: 600; font-size: 14px;
+      transition: all 0.3s ease;
+      box-shadow: 0 6px 18px rgba(200,38,27,0.35);
+    }
+    .nav-cta:hover { background: #e8b34b; transform: translateY(-2px); box-shadow: 0 10px 24px rgba(232,179,75,0.4); }
+
+    /* ============ HERO ============ */
+    .hero {
+      min-height: 100vh; position: relative;
+      display: flex; align-items: center;
+      padding: 0 6%;
+      background:
+        linear-gradient(110deg, rgba(20,12,8,0.92) 0%, rgba(20,12,8,0.6) 50%, rgba(20,12,8,0.2) 100%),
+        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1920&q=80') center/cover no-repeat;
+      color: #fff;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: radial-gradient(circle at 80% 50%, rgba(232,179,75,0.15), transparent 50%);
+      pointer-events: none;
+    }
+    .hero-content { max-width: 640px; position: relative; z-index: 2; }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(232,179,75,0.15);
+      border: 1px solid rgba(232,179,75,0.4);
+      color: #e8b34b;
+      padding: 8px 18px; border-radius: 50px;
+      font-size: 13px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      margin-bottom: 24px;
+      animation: fadeUp 0.8s ease;
+    }
+    .hero-tag::before { content: '★'; }
+    .hero h1 {
+      font-size: clamp(44px, 6.5vw, 88px);
+      line-height: 1.05;
+      margin-bottom: 22px;
+      animation: fadeUp 1s ease 0.1s both;
+    }
+    .hero h1 em {
+      font-style: italic; color: #e8b34b;
+      font-weight: 500;
+    }
+    .hero p {
+      font-size: 18px;
+      color: #d8cfc1;
+      max-width: 520px;
+      margin-bottom: 36px;
+      animation: fadeUp 1s ease 0.25s both;
+    }
+    .hero-buttons {
+      display: flex; gap: 16px; flex-wrap: wrap;
+      animation: fadeUp 1s ease 0.4s both;
+    }
+    .btn-primary, .btn-secondary {
+      padding: 16px 34px; border-radius: 50px;
+      font-weight: 600; font-size: 15px;
+      cursor: pointer; border: none;
+      transition: all 0.3s ease;
+      display: inline-flex; align-items: center; gap: 10px;
+    }
+    .btn-primary {
+      background: #c8261b; color: #fff;
+      box-shadow: 0 10px 30px rgba(200,38,27,0.4);
+    }
+    .btn-primary:hover {
+      background: #a51d14; transform: translateY(-3px);
+      box-shadow: 0 16px 38px rgba(200,38,27,0.55);
+    }
+    .btn-secondary {
+      background: transparent; color: #fff;
+      border: 1.5px solid rgba(255,255,255,0.4);
+    }
+    .btn-secondary:hover {
+      background: #fff; color: #2b1d14; border-color: #fff;
+    }
+    .hero-stats {
+      display: flex; gap: 40px;
+      margin-top: 60px;
+      animation: fadeUp 1s ease 0.55s both;
+    }
+    .hero-stat strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px; color: #e8b34b;
+      display: block;
+    }
+    .hero-stat span { font-size: 13px; color: #b8ad9c; text-transform: uppercase; letter-spacing: 1.5px; }
+
+    /* floating pizza badge */
+    .floating-badge {
+      position: absolute;
+      right: 8%; top: 50%; transform: translateY(-50%);
+      width: 220px; height: 220px;
+      background:
+        radial-gradient(circle, rgba(232,179,75,0.25), transparent 70%),
+        url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=400&q=80') center/cover;
+      border-radius: 50%;
+      border: 6px solid rgba(255,255,255,0.1);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5);
+      animation: float 6s ease-in-out infinite, spin 30s linear infinite;
+      z-index: 2;
+    }
+    @media (max-width: 900px) { .floating-badge { display: none; } }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(-50%); }
+      50% { transform: translateY(calc(-50% - 18px)); }
+    }
+    @keyframes spin {
+      from { background-position: 0 center; }
+      to { background-position: 360deg center; }
+    }
+
+    /* ============ FEATURES STRIP ============ */
+    .features {
+      background: #2b1d14; color: #f6efe2;
+      padding: 30px 6%;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;
+    }
+    .feature-item {
+      display: flex; align-items: center; gap: 16px;
+      padding: 10px;
+    }
+    .feature-icon {
+      width: 50px; height: 50px;
+      background: rgba(232,179,75,0.15);
+      border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 22px; color: #e8b34b;
+    }
+    .feature-text strong { display: block; font-size: 14px; margin-bottom: 2px; }
+    .feature-text span { font-size: 12px; color: #b8ad9c; }
+    @media (max-width: 800px) { .features { grid-template-columns: repeat(2, 1fr); } }
+
+    /* ============ ABOUT ============ */
+    .about {
+      padding: 120px 6%;
+      display: grid; grid-template-columns: 1.1fr 1fr;
+      gap: 80px; align-items: center;
+      max-width: 1400px; margin: 0 auto;
+    }
+    .about-images { position: relative; height: 560px; }
+    .about-img-1 {
+      position: absolute; top: 0; left: 0;
+      width: 70%; height: 60%;
+      background: url('https://images.unsplash.com/photo-1571066811602-716837d681de?auto=format&fit=crop&w=600&q=80') center/cover;
+      border-radius: 18px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+    }
+    .about-img-2 {
+      position: absolute; bottom: 0; right: 0;
+      width: 65%; height: 60%;
+      background: url('https://images.unsplash.com/photo-1593504049359-74330189a345?auto=format&fit=crop&w=600&q=80') center/cover;
+      border-radius: 18px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+      border: 8px solid #fffaf3;
+    }
+    .about-experience {
+      position: absolute; top: 50%; left: 60%; transform: translate(-50%, -50%);
+      background: #c8261b; color: #fff;
+      padding: 22px 28px; border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(200,38,27,0.35);
+      text-align: center;
+      z-index: 3;
+    }
+    .about-experience strong {
+      font-family: 'Playfair Display', serif;
+      font-size: 44px; line-height: 1; display: block;
+    }
+    .about-experience span { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.9; }
+
+    .section-tag {
+      display: inline-block; color: #c8261b;
+      font-size: 13px; font-weight: 700;
+      letter-spacing: 3px; text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+    .section-tag::before { content: '— '; }
+    .section-tag::after { content: ' —'; }
+    .about h2 {
+      font-size: clamp(36px, 4vw, 52px);
+      margin-bottom: 20px; line-height: 1.15;
+    }
+    .about h2 em { font-style: italic; color: #c8261b; }
+    .about p { color: #6b5d52; font-size: 16px; margin-bottom: 18px; }
+    .about-features {
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 18px; margin: 30px 0;
+    }
+    .about-feat {
+      display: flex; align-items: center; gap: 12px;
+      font-weight: 500;
+    }
+    .check {
+      width: 28px; height: 28px;
+      background: #c8261b; color: #fff;
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 14px; flex-shrink: 0;
+    }
+    .signature {
+      display: flex; align-items: center; gap: 16px;
+      margin-top: 36px;
+      padding-top: 26px;
+      border-top: 1px solid #ead8c0;
+    }
+    .signature-img {
+      width: 60px; height: 60px; border-radius: 50%;
+      background: url('https://images.unsplash.com/photo-1583394293214-28ded15ee548?auto=format&fit=crop&w=200&q=80') center/cover;
+    }
+    .signature strong { font-family: 'Playfair Display', serif; font-size: 18px; display: block; }
+    .signature span { font-size: 13px; color: #6b5d52; }
+
+    @media (max-width: 900px) {
+      .about { grid-template-columns: 1fr; padding: 80px 6%; }
+      .about-images { height: 460px; }
+    }
+
+    /* ============ MENU ============ */
+    .menu {
+      padding: 120px 6%;
+      background: linear-gradient(180deg, #fffaf3 0%, #f7ecda 100%);
+      text-align: center;
+    }
+    .menu-header { max-width: 680px; margin: 0 auto 60px; }
+    .menu-header h2 {
+      font-size: clamp(36px, 4vw, 52px);
+      margin-bottom: 14px;
+    }
+    .menu-header h2 em { font-style: italic; color: #c8261b; }
+    .menu-header p { color: #6b5d52; font-size: 16px; }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      max-width: 1300px; margin: 0 auto;
+    }
+    .pizza-card {
+      background: #fff;
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 10px 40px rgba(43,29,20,0.08);
+      transition: all 0.4s cubic-bezier(0.4,0,0.2,1);
+      text-align: left;
+      position: relative;
+    }
+    .pizza-card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 30px 60px rgba(43,29,20,0.15);
+    }
+    .pizza-img {
+      height: 240px; background-size: cover; background-position: center;
+      position: relative; overflow: hidden;
+    }
+    .pizza-img::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(180deg, transparent 60%, rgba(0,0,0,0.4));
+    }
+    .pizza-tag {
+      position: absolute; top: 16px; left: 16px;
+      background: #fff; color: #c8261b;
+      padding: 6px 14px; border-radius: 50px;
+      font-size: 11px; font-weight: 700;
+      letter-spacing: 1.5px; text-transform: uppercase;
+      z-index: 2;
+    }
+    .pizza-tag.spicy { background: #c8261b; color: #fff; }
+    .pizza-tag.veggie { background: #4a7c3b; color: #fff; }
+    .pizza-body { padding: 26px; }
+    .pizza-rating {
+      display: flex; align-items: center; gap: 6px;
+      color: #e8b34b; font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .pizza-rating span { color: #6b5d52; font-size: 13px; margin-left: 4px; }
+    .pizza-card h3 {
+      font-size: 22px; margin-bottom: 8px;
+      transition: color 0.25s;
+    }
+    .pizza-card:hover h3 { color: #c8261b; }
+    .pizza-card .desc {
+      color: #6b5d52; font-size: 14px;
+      margin-bottom: 18px; min-height: 42px;
+    }
+    .pizza-footer {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 18px;
+      border-top: 1px dashed #ead8c0;
+    }
+    .price {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 700; color: #2b1d14;
+    }
+    .price small { font-size: 14px; color: #6b5d52; font-weight: 500; }
+    .add-btn {
+      width: 42px; height: 42px;
+      background: #2b1d14; color: #fff;
+      border: none; border-radius: 50%;
+      cursor: pointer; font-size: 20px;
+      transition: all 0.3s ease;
+      display: grid; place-items: center;
+    }
+    .add-btn:hover { background: #c8261b; transform: rotate(90deg) scale(1.1); }
+
+    /* ============ PROCESS ============ */
+    .process {
+      padding: 120px 6%;
+      background: #2b1d14;
+      color: #f6efe2;
+      text-align: center;
+    }
+    .process .section-tag { color: #e8b34b; }
+    .process h2 {
+      font-size: clamp(36px, 4vw, 52px);
+      margin-bottom: 60px;
+    }
+    .process h2 em { color: #e8b34b; font-style: italic; }
+    .process-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px;
+      max-width: 1200px; margin: 0 auto;
+      position: relative;
+    }
+    .process-step {
+      position: relative; padding: 30px 20px;
+    }
+    .step-num {
+      width: 70px; height: 70px;
+      margin: 0 auto 20px;
+      background: linear-gradient(135deg, #e8b34b, #c8261b);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; font-weight: 700;
+      color: #fff;
+      box-shadow: 0 10px 30px rgba(232,179,75,0.3);
+    }
+    .process-step h4 { font-size: 20px; margin-bottom: 10px; }
+    .process-step p { color: #b8ad9c; font-size: 14px; }
+    @media (max-width: 800px) { .process-grid { grid-template-columns: 1fr 1fr; } }
+
+    /* ============ TESTIMONIALS ============ */
+    .testimonials {
+      padding: 120px 6%;
+      background: #fffaf3;
+      text-align: center;
+    }
+    .testimonials h2 {
+      font-size: clamp(36px, 4vw, 52px);
+      margin-bottom: 60px;
+    }
+    .testimonials h2 em { font-style: italic; color: #c8261b; }
+    .testimonial-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      max-width: 1200px; margin: 0 auto;
+    }
+    .testimonial {
+      background: #fff;
+      padding: 36px 30px;
+      border-radius: 20px;
+      box-shadow: 0 10px 40px rgba(43,29,20,0.06);
+      text-align: left;
+      position: relative;
+      transition: transform 0.3s ease;
+    }
+    .testimonial:hover { transform: translateY(-6px); }
+    .testimonial::before {
+      content: '"';
+      position: absolute;
+      top: 10px; right: 24px;
+      font-family: 'Playfair Display', serif;
+      font-size: 100px; color: #f0d8a8;
+      line-height: 1;
+    }
+    .testimonial-stars {
+      color: #e8b34b; margin-bottom: 14px; font-size: 16px;
+    }
+    .testimonial p {
+      color: #4a3d31; font-size: 15px;
+      margin-bottom: 24px; line-height: 1.7;
+      position: relative; z-index: 2;
+    }
+    .testimonial-author {
+      display: flex; align-items: center; gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid #f0e4d0;
+    }
+    .author-img {
+      width: 50px; height: 50px; border-radius: 50%;
+      background-size: cover; background-position: center;
+    }
+    .testimonial-author strong { display: block; font-size: 15px; }
+    .testimonial-author span { font-size: 13px; color: #6b5d52; }
+
+    /* ============ CTA ============ */
+    .cta-banner {
+      padding: 100px 6%;
+      background:
+        linear-gradient(135deg, rgba(43,29,20,0.85), rgba(200,38,27,0.7)),
+        url('https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+      color: #fff;
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font-size: clamp(36px, 5vw, 60px);
+      margin-bottom: 20px;
+    }
+    .cta-banner h2 em { font-style: italic; color: #e8b34b; }
+    .cta-banner p {
+      font-size: 18px; max-width: 600px; margin: 0 auto 36px;
+      color: rgba(255,255,255,0.85);
+    }
+    .cta-banner .btn-primary { background: #e8b34b; color: #2b1d14; }
+    .cta-banner .btn-primary:hover { background: #fff; }
+
+    /* ============ CONTACT ============ */
+    .contact {
+      padding: 120px 6%;
+      max-width: 1300px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr;
+      gap: 60px; align-items: start;
+    }
+    .contact-info h2 {
+      font-size: clamp(36px, 4vw, 48px);
+      margin-bottom: 16px;
+    }
+    .contact-info h2 em { color: #c8261b; font-style: italic; }
+    .contact-info > p { color: #6b5d52; margin-bottom: 36px; }
+    .contact-list { list-style: none; }
+    .contact-item {
+      display: flex; align-items: flex-start; gap: 18px;
+      padding: 18px 0;
+      border-bottom: 1px solid #f0e4d0;
+    }
+    .contact-icon {
+      width: 50px; height: 50px;
+      background: #fbf0db; color: #c8261b;
+      border-radius: 14px;
+      display: grid; place-items: center;
+      font-size: 22px; flex-shrink: 0;
+    }
+    .contact-item strong { display: block; font-size: 16px; margin-bottom: 4px; }
+    .contact-item span { color: #6b5d52; font-size: 14px; }
+
+    .contact-form {
+      background: #fff;
+      padding: 40px;
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(43,29,20,0.08);
+    }
+    .contact-form h3 { font-size: 26px; margin-bottom: 8px; }
+    .contact-form p { color: #6b5d52; margin-bottom: 28px; font-size: 14px; }
+    .form-group { margin-bottom: 18px; }
+    .form-group label {
+      display: block; font-size: 13px; font-weight: 600;
+      margin-bottom: 8px; color: #2b1d14;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%; padding: 14px 16px;
+      border: 1.5px solid #ead8c0;
+      border-radius: 12px;
+      font-family: inherit; font-size: 14px;
+      background: #fffaf3;
+      transition: all 0.25s;
+    }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+      outline: none; border-color: #c8261b;
+      background: #fff;
+      box-shadow: 0 0 0 4px rgba(200,38,27,0.1);
+    }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .contact-form .btn-primary { width: 100%; justify-content: center; margin-top: 8px; }
+    @media (max-width: 900px) {
+      .contact { grid-template-columns: 1fr; padding: 80px 6%; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ============ FOOTER ============ */
+    .footer {
+      background: #1a110a;
+      color: #b8ad9c;
+      padding: 80px 6% 30px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 50px;
+      max-width: 1300px; margin: 0 auto;
+      padding-bottom: 50px;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .footer-col h4 {
+      color: #fff; font-size: 18px;
+      margin-bottom: 22px;
+      font-family: 'Inter', sans-serif; font-weight: 600;
+    }
+    .footer-col p { font-size: 14px; line-height: 1.8; margin-bottom: 20px; }
+    .footer-col ul { list-style: none; }
+    .footer-col ul li {
+      padding: 6px 0; font-size: 14px;
+      transition: color 0.25s, padding 0.25s;
+      cursor: pointer;
+    }
+    .footer-col ul li:hover { color: #e8b34b; padding-left: 6px; }
+    .socials { display: flex; gap: 12px; margin-top: 18px; }
+    .socials a {
+      width: 40px; height: 40px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 50%;
+      display: grid; place-items: center;
+      font-size: 16px; color: #f6efe2;
+      transition: all 0.3s ease;
+    }
+    .socials a:hover { background: #c8261b; transform: translateY(-3px); }
+    .footer-bottom {
+      max-width: 1300px; margin: 0 auto;
+      padding-top: 30px;
+      display: flex; justify-content: space-between;
+      flex-wrap: wrap; gap: 16px;
+      font-size: 13px;
+    }
+    .footer-bottom a:hover { color: #e8b34b; }
+    @media (max-width: 800px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar">
+    <a href="#" class="logo">
+      <span class="logo-icon">🍕</span>
+      Bella <span>Napoli</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#about">Sobre</a></li>
+      <li><a href="#menu">Cardápio</a></li>
+      <li><a href="#process">Processo</a></li>
+      <li><a href="#contact">Contato</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Reservar Mesa</a>
+  </nav>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <span class="hero-tag">Pizzaria Italiana Artesanal</span>
+      <h1>Sabor <em>autêntico</em> da<br>Itália na sua mesa</h1>
+      <p>Massa fermentada por 48h, ingredientes importados diretamente da Campânia e o forno a lenha que aquece corações desde 1987.</p>
+      <div class="hero-buttons">
+        <a href="#menu" class="btn-primary">Ver Cardápio →</a>
+        <a href="#contact" class="btn-secondary">▶ Fazer Pedido</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>38+</strong><span>Anos de tradição</span></div>
+        <div class="hero-stat"><strong>27</strong><span>Sabores artesanais</span></div>
+        <div class="hero-stat"><strong>4.9★</strong><span>+5.000 avaliações</span></div>
+      </div>
+    </div>
+    <div class="floating-badge"></div>
+  </section>
+
+  <!-- ===== FEATURES ===== -->
+  <section class="features">
+    <div class="feature-item">
+      <div class="feature-icon">🔥</div>
+      <div class="feature-text"><strong>Forno a Lenha</strong><span>500°C de pura tradição</span></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🌿</div>
+      <div class="feature-text"><strong>Ingredientes Frescos</strong><span>Selecionados todo dia</span></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">🛵</div>
+      <div class="feature-text"><strong>Delivery Rápido</strong><span>Em até 35 minutos</span></div>
+    </div>
+    <div class="feature-item">
+      <div class="feature-icon">⭐</div>
+      <div class="feature-text"><strong>Premiada 2024</strong><span>Melhor Pizza da cidade</span></div>
+    </div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="about">
+    <div class="about-images">
+      <div class="about-img-1"></div>
+      <div class="about-img-2"></div>
+      <div class="about-experience">
+        <strong>38</strong>
+        <span>Anos de história</span>
+      </div>
+    </div>
+    <div class="about-content">
+      <span class="section-tag">Nossa História</span>
+      <h2>Uma paixão que <em>atravessou</em> gerações</h2>
+      <p>Tudo começou em 1987 quando Don Giuseppe trouxe da pequena Nápoles a receita de família que conquistaria o Brasil. Mais que pizzas, servimos memórias, encontros e momentos que ficam.</p>
+      <p>Cada disco é moldado à mão, fermentado lentamente e finalizado em forno a lenha tradicional. É arte, é técnica, é amor em forma de pizza.</p>
+      <div class="about-features">
+        <div class="about-feat"><div class="check">✓</div>Massa fermentada 48h</div>
+        <div class="about-feat"><div class="check">✓</div>Mussarela de búfala</div>
+        <div class="about-feat"><div class="check">✓</div>Tomate San Marzano</div>
+        <div class="about-feat"><div class="check">✓</div>Receita 100% original</div>
+      </div>
+      <div class="signature">
+        <div class="signature-img"></div>
+        <div>
+          <strong>Don Giuseppe Romano</strong>
+          <span>Fundador & Pizzaiolo Mestre</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== MENU ===== -->
+  <section id="menu" class="menu">
+    <div class="menu-header">
+      <span class="section-tag">Cardápio</span>
+      <h2>Nossas pizzas <em>mais amadas</em></h2>
+      <p>Receitas autênticas, ingredientes selecionados e o sabor inconfundível do verdadeiro forno a lenha napolitano.</p>
+    </div>
+    <div class="menu-grid">
+
+      <div class="pizza-card">
+        <div class="pizza-img" style="background-image:url('https://images.unsplash.com/photo-1604068549290-dea0e4a305ca?auto=format&fit=crop&w=600&q=80')">
+          <span class="pizza-tag">Mais Vendida</span>
+        </div>
+        <div class="pizza-body">
+          <div class="pizza-rating">★★★★★ <span>(4.9)</span></div>
+          <h3>Margherita Classica</h3>
+          <p class="desc">Molho San Marzano, mussarela de búfala, manjericão fresco e azeite extra virgem.</p>
+          <div class="pizza-footer">
+            <div class="price">R$ 49<small>,90</small></div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pizza-card">
+        <div class="pizza-img" style="background-image:url('https://images.unsplash.com/photo-1628840042765-356cda07504e?auto=format&fit=crop&w=600&q=80')">
+          <span class="pizza-tag spicy">Picante</span>
+        </div>
+        <div class="pizza-body">
+          <div class="pizza-rating">★★★★★ <span>(4.8)</span></div>
+          <h3>Diavola Pepperoni</h3>
+          <p class="desc">Pepperoni italiano, calabresa artesanal, pimenta calabresa e mussarela fior di latte.</p>
+          <div class="pizza-footer">
+            <div class="price">R$ 58<small>,90</small></div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pizza-card">
+        <div class="pizza-img" style="background-image:url('https://images.unsplash.com/photo-1565299507177-b0ac66763828?auto=format&fit=crop&w=600&q=80')">
+          <span class="pizza-tag">Premium</span>
+        </div>
+        <div class="pizza-body">
+          <div class="pizza-rating">★★★★★ <span>(5.0)</span></div>
+          <h3>Quattro Formaggi</h3>
+          <p class="desc">Mussarela de búfala, gorgonzola DOP, parmesão 24 meses e provolone defumado.</p>
+          <div class="pizza-footer">
+            <div class="price">R$ 64<small>,90</small></div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pizza-card">
+        <div class="pizza-img" style="background-image:url('https://images.unsplash.com/photo-1574071318508-1cdbab80d002?auto=format&fit=crop&w=600&q=80')">
+          <span class="pizza-tag veggie">Vegetariana</span>
+        </div>
+        <div class="pizza-body">
+          <div class="pizza-rating">★★★★☆ <span>(4.7)</span></div>
+          <h3>Ortolana Speciale</h3>
+          <p class="desc">Berinjela grelhada, abobrinha, pimentão, tomate cereja, rúcula e parmesão.</p>
+          <div class="pizza-footer">
+            <div class="price">R$ 54<small>,90</small></div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pizza-card">
+        <div class="pizza-img" style="background-image:url('https://images.unsplash.com/photo-1571407970349-bc81e7e96d47?auto=format&fit=crop&w=600&q=80')">
+          <span class="pizza-tag">Chef</span>
+        </div>
+        <div class="pizza-body">
+          <div class="pizza-rating">★★★★★ <span>(4.9)</span></div>
+          <h3>Prosciutto e Funghi</h3>
+          <p class="desc">Presunto cru di Parma, mix de cogumelos frescos, mussarela, rúcula e azeite trufado.</p>
+          <div class="pizza-footer">
+            <div class="price">R$ 68<small>,90</small></div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pizza-card">
+        <div class="pizza-img" style="background-image:url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=600&q=80')">
+          <span class="pizza-tag">Tradicional</span>
+        </div>
+        <div class="pizza-body">
+          <div class="pizza-rating">★★★★★ <span>(4.8)</span></div>
+          <h3>Capricciosa</h3>
+          <p class="desc">Presunto, champignon, alcachofra, azeitona preta, ovo e mussarela de qualidade.</p>
+          <div class="pizza-footer">
+            <div class="price">R$ 56<small>,90</small></div>
+            <button class="add-btn">+</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== PROCESS ===== -->
+  <section id="process" class="process">
+    <span class="section-tag">Como fazemos</span>
+    <h2>Da farinha ao <em>forno a lenha</em></h2>
+    <div class="process-grid">
+      <div class="process-step">
+        <div class="step-num">01</div>
+        <h4>Massa Artesanal</h4>
+        <p>Farinha 00 italiana, fermentação natural lenta de 48 horas para máxima leveza.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">02</div>
+        <h4>Ingredientes Frescos</h4>
+        <p>Tomate San Marzano, mussarela de búfala e produtos selecionados diariamente.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">03</div>
+        <h4>Forno a Lenha</h4>
+        <p>500°C de calor intenso por apenas 90 segundos. O segredo do sabor autêntico.</p>
+      </div>
+      <div class="process-step">
+        <div class="step-num">04</div>
+        <h4>Servida com Amor</h4>
+        <p>Direto do forno para sua mesa, sempre quentinha e do jeito que você merece.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== TESTIMONIALS ===== -->
+  <section class="testimonials">
+    <span class="section-tag">Depoimentos</span>
+    <h2>O que nossos <em>clientes dizem</em></h2>
+    <div class="testimonial-grid">
+
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>Simplesmente a melhor pizza que já comi fora da Itália. A massa é perfeita, fina e crocante na borda. Ambiente acolhedor e atendimento impecável!</p>
+        <div class="testimonial-author">
+          <div class="author-img" style="background-image:url('https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=200&q=80')"></div>
+          <div>
+            <strong>Mariana Silva</strong>
+            <span>Cliente há 5 anos</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>Voltei do meu intercâmbio em Roma e estava com saudade do sabor original. Encontrei aqui na Bella Napoli! A Diavola é espetacular, recomendo demais.</p>
+        <div class="testimonial-author">
+          <div class="author-img" style="background-image:url('https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=200&q=80')"></div>
+          <div>
+            <strong>Lucas Ferreira</strong>
+            <span>Food Blogger</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial">
+        <div class="testimonial-stars">★★★★★</div>
+        <p>Tradição de família! Levo meus filhos todo domingo há mais de 10 anos. O Don Giuseppe é uma figura, sempre passa nas mesas pra cumprimentar.</p>
+        <div class="testimonial-author">
+          <div class="author-img" style="background-image:url('https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=200&q=80')"></div>
+          <div>
+            <strong>Patrícia Almeida</strong>
+            <span>Cliente fiel</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===== CTA BANNER ===== -->
+  <section class="cta-banner">
+    <h2>Sentiu <em>aquela</em> fome agora?</h2>
+    <p>Peça já a sua pizza favorita e receba quentinha em casa em até 35 minutos. Promoção: na compra de 2 pizzas, refrigerante 2L grátis!</p>
+    <a href="#contact" class="btn-primary">🛵 Pedir Agora</a>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="contact">
+    <div class="contact-info">
+      <span class="section-tag">Contato</span>
+      <h2>Visite nossa <em>cantina</em></h2>
+      <p>Estamos prontos para receber você com aquele aconchego italiano e o melhor da gastronomia napolitana.</p>
+      <ul class="contact-list">
+        <li class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div><strong>Endereço</strong><span>Rua das Oliveiras, 1987 — Vila Madalena, São Paulo</span></div>
+        </li>
+        <li class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div><strong>Telefone</strong><span>(11) 9 8765-4321 — WhatsApp disponível</span></div>
+        </li>
+        <li class="contact-item">
+          <div class="contact-icon">🕒</div>
+          <div><strong>Horário</strong><span>Terça a Domingo · 18h às 23h30 · Segunda fechado</span></div>
+        </li>
+        <li class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div><strong>E-mail</strong><span>ciao@bellanapoli.com.br</span></div>
+        </li>
+      </ul>
+    </div>
+
+    <form class="contact-form" onsubmit="event.preventDefault(); alert('Reserva enviada! Entraremos em contato em breve. 🍕');">
+      <h3>Reserve sua mesa</h3>
+      <p>Garanta seu lugar e prepare-se para uma experiência única.</p>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Nome completo</label>
+          <input type="text" placeholder="Seu nome" required />
+        </div>
+        <div class="form-group">
+          <label>Telefone</label>
+          <input type="tel" placeholder="(11) 99999-9999" required />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Data</label>
+          <input type="date" required />
+        </div>
+        <div class="form-group">
+          <label>Pessoas</label>
+          <select required>
+            <option>2 pessoas</option>
+            <option>4 pessoas</option>
+            <option>6 pessoas</option>
+            <option>8+ pessoas</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Observações</label>
+        <textarea rows="3" placeholder="Alguma preferência especial?"></textarea>
+      </div>
+      <button type="submit" class="btn-primary">Confirmar Reserva →</button>
+    </form>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <a href="#" class="logo" style="margin-bottom:20px;">
+          <span class="logo-icon">🍕</span>
+          Bella <span>Napoli</span>
+        </a>
+        <p>Tradição italiana servida em cada fatia desde 1987. Massa artesanal, ingredientes selecionados e forno a lenha — o autêntico sabor da Itália.</p>
+        <div class="socials">
+          <a href="#" title="Instagram">📷</a>
+          <a href="#" title="Facebook">f</a>
+          <a href="#" title="Twitter">🐦</a>
+          <a href="#" title="WhatsApp">💬</a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Navegação</h4>
+        <ul>
+          <li>Sobre nós</li>
+          <li>Cardápio</li>
+          <li>Reservas</li>
+          <li>Delivery</li>
+          <li>Eventos</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Contato</h4>
+        <ul>
+          <li>Vila Madalena, SP</li>
+          <li>(11) 9 8765-4321</li>
+          <li>ciao@bellanapoli.com.br</li>
+          <li>Ter-Dom · 18h-23h30</li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Receba novidades</h4>
+        <p style="font-size:13px;">Cupons exclusivos e promoções diretamente no seu e-mail.</p>
+        <input type="email" placeholder="seu@email.com" style="width:100%; padding:12px 14px; border:1px solid rgba(255,255,255,0.15); background:rgba(255,255,255,0.05); border-radius:10px; color:#fff; font-family:inherit; margin-top:10px;" />
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Bella Napoli · Todos os direitos reservados</span>
+      <span><a href="#">Política de Privacidade</a> · <a href="#">Termos de Uso</a></span>
+    </div>
+  </footer>
+
+</body>
+</html>
